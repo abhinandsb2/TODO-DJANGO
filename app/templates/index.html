@@ -1,0 +1,39 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>TODO LIST</h2>
+     <div class="formdiv">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="task" required>
+        <button type="submit">ADD</button>
+    </form>
+    </div>
+    <div class="listdiv">
+         <ul>
+        {% for task in tasks %}
+        <li>
+            {% if task.completed %}
+             <strike> {{ task.task }}</strike> 
+             {% else %}
+             {{ task.task }} 
+             {% endif %}
+             <div>
+            <a class="complete" href="{% url 'complete' task.id %}">COMPLETED</a>
+            <a class="delete" href="{% url 'delete' task.id %}">DELETE</a>
+         </div></li>
+            
+        {% endfor %}
+    </ul>
+    <a href="login">LOGIN</a>
+    <a href="logout">LOGOUT</a>
+    </div>
+</body>
+</html>
